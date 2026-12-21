@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+  <title id="t">oxsweep</title>
+  <desc id="d">Penjelajah disk TUI paralel, penyapu build artifact, dan pembersih cache dev, ditulis dengan Rust. Treemap menunjukkan pemakaian disk terbagi atas build artifact, cache global, dan direktori besar.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1A202C" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" fill="#0B0E14"/>
+  <rect width="1200" height="360" fill="url(#grid)"/>
+
+  <!-- Left: identity -->
+  <g font-family="'Inter','Helvetica Neue',Helvetica,Arial,sans-serif" fill="#E6EDF3">
+    <rect x="72" y="96" width="6" height="96" fill="#F74C00"/>
+    <text x="96" y="176" font-size="92" font-weight="700" letter-spacing="-3">oxsweep</text>
+    <text x="98" y="228" font-size="19" fill-opacity="0.82">Penjelajah disk TUI paralel, penyapu build artifact,</text>
+    <text x="98" y="254" font-size="19" fill-opacity="0.82">dan pembersih cache dev, ditulis dengan Rust.</text>
+    <g font-size="13" fill-opacity="0.5" font-variant-numeric="tabular-nums">
+      <text x="98" y="300">v0.1.2</text>
+      <text x="160" y="300">MIT</text>
+      <text x="200" y="300">Linux / macOS / Windows</text>
+    </g>
+  </g>
+
+  <!-- Right: treemap telemetry. Frame 520 x 200 at (632, 56). -->
+  <g font-family="'Inter','Helvetica Neue',Helvetica,Arial,sans-serif" font-variant-numeric="tabular-nums">
+    <!-- registration marks -->
+    <g stroke="#E6EDF3" stroke-opacity="0.45" stroke-width="1" fill="none">
+      <path d="M620 56h-12M632 44v-12"/>
+      <path d="M1164 56h12M1152 44v-12"/>
+      <path d="M620 256h-12M632 268v12"/>
+      <path d="M1164 256h12M1152 268v12"/>
+    </g>
+
+    <!-- build artifacts: 50% of width -->
+    <rect x="632" y="56" width="258" height="122" fill="#F74C00"/>
+    <rect x="632" y="180" width="160" height="76" fill="#F74C00" fill-opacity="0.78"/>
+    <rect x="794" y="180" width="96" height="76" fill="#F74C00" fill-opacity="0.58"/>
+
+    <!-- global caches: 30% -->
+    <rect x="892" y="56" width="154" height="96" fill="#D97706"/>
+    <rect x="892" y="154" width="76" height="102" fill="#D97706" fill-opacity="0.78"/>
+    <rect x="970" y="154" width="76" height="102" fill="#D97706" fill-opacity="0.58"/>
+
+    <!-- large directories: 20% -->
+    <g fill="#0B0E14" stroke="#E6EDF3" stroke-opacity="0.55" stroke-width="1">
+      <rect x="1048.5" y="56.5" width="103" height="83"/>
+      <rect x="1048.5" y="141.5" width="103" height="63"/>
+      <rect x="1048.5" y="206.5" width="50" height="49"/>
+      <rect x="1100.5" y="206.5" width="51" height="49"/>
+    </g>
+
+    <g font-size="12" fill="#0B0E14" font-weight="600">
+      <text x="642" y="76">target/</text>
+      <text x="642" y="92" font-weight="400">14.2 GiB</text>
+      <text x="642" y="200">node_modules/</text>
+      <text x="642" y="216" font-weight="400">6.8 GiB</text>
+      <text x="804" y="200">.venv/</text>
+      <text x="902" y="76">huggingface/hub</text>
+      <text x="902" y="92" font-weight="400">9.1 GiB</text>
+      <text x="902" y="174">uv</text>
+      <text x="980" y="174">cargo</text>
+    </g>
+    <g font-size="12" fill="#E6EDF3" fill-opacity="0.8">
+      <text x="1058" y="76">VMs/</text>
+      <text x="1058" y="92" fill-opacity="0.55">7.4 GiB</text>
+      <text x="1058" y="161">Downloads/</text>
+    </g>
+
+    <!-- scale bar -->
+    <g fill="#E6EDF3">
+      <rect x="632" y="292" width="260" height="6" fill="#F74C00"/>
+      <rect x="892" y="292" width="156" height="6" fill="#D97706"/>
+      <rect x="1048" y="292" width="104" height="6" fill="#E6EDF3" fill-opacity="0.35"/>
+      <g fill-opacity="0.45">
+        <rect x="632" y="302" width="1" height="6"/>
+        <rect x="762" y="302" width="1" height="4"/>
+        <rect x="892" y="302" width="1" height="6"/>
+        <rect x="1022" y="302" width="1" height="4"/>
+        <rect x="1151" y="302" width="1" height="6"/>
+      </g>
+      <g font-size="12" fill-opacity="0.6">
+        <text x="632" y="326">Build artifact 50%</text>
+        <text x="892" y="326">Cache global 30%</text>
+        <text x="1152" y="326" text-anchor="end">Direktori 20%</text>
+      </g>
+    </g>
+  </g>
+</svg>
