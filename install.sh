@@ -1,10 +1,10 @@
 #!/bin/sh
 # oxsweep installer for Linux and macOS.
-#   curl -fsSL https://raw.githubusercontent.com/ncholis/oxsweep/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/oxcorp-id/oxsweep/main/install.sh | sh
 # Env: OXSWEEP_VERSION=v0.1.0 to pin a release, OXSWEEP_INSTALL_DIR to choose the target dir.
 set -eu
 
-REPO="ncholis/oxsweep"
+REPO="oxcorp-id/oxsweep"
 BIN="oxsweep"
 
 err() {

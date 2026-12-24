@@ -2,7 +2,7 @@
 
 [![Rust 2024](https://img.shields.io/badge/Rust-2024-F74C00?style=flat)](https://doc.rust-lang.org/edition-guide/rust-2024/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/ncholis/oxsweep/ci.yml?branch=main&style=flat&label=CI)](https://github.com/ncholis/oxsweep/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/oxcorp-id/oxsweep/ci.yml?branch=main&style=flat&label=CI)](https://github.com/oxcorp-id/oxsweep/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/oxsweep?style=flat)](https://crates.io/crates/oxsweep)
 [![Platform: Linux | macOS | Windows](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-1A202C?style=flat)](#installation)
 
@@ -40,13 +40,13 @@ tab view  ↑↓ move  space select  a stale  f filter  s sort  / search  d tras
 Linux and macOS:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ncholis/oxsweep/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/oxcorp-id/oxsweep/main/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ncholis/oxsweep/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/oxcorp-id/oxsweep/main/install.ps1 | iex
 ```
 
 Prebuilt binary through cargo-binstall:
@@ -65,7 +65,7 @@ The shell installer puts `oxsweep` in `/usr/local/bin` when writable, otherwise 
 
 ### Manual download
 
-Each [release](https://github.com/ncholis/oxsweep/releases) ships an archive and a `.sha256` file per target:
+Each [release](https://github.com/oxcorp-id/oxsweep/releases) ships an archive and a `.sha256` file per target:
 
 | Target                        | Archive                                     |
 | ----------------------------- | ------------------------------------------- |
@@ -77,8 +77,8 @@ Each [release](https://github.com/ncholis/oxsweep/releases) ships an archive and
 
 ```sh
 target=x86_64-unknown-linux-gnu
-curl -fsSLO https://github.com/ncholis/oxsweep/releases/latest/download/oxsweep-$target.tar.gz
-curl -fsSLO https://github.com/ncholis/oxsweep/releases/latest/download/oxsweep-$target.tar.gz.sha256
+curl -fsSLO https://github.com/oxcorp-id/oxsweep/releases/latest/download/oxsweep-$target.tar.gz
+curl -fsSLO https://github.com/oxcorp-id/oxsweep/releases/latest/download/oxsweep-$target.tar.gz.sha256
 sha256sum -c oxsweep-$target.tar.gz.sha256   # macOS: shasum -a 256 -c
 tar -xzf oxsweep-$target.tar.gz && install -m 755 oxsweep ~/.local/bin/
 ```
