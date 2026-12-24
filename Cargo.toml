@@ -31,7 +31,7 @@ anyhow = "1"
 clap = { version = "4.5", features = ["derive"] }
 crossbeam-channel = "0.5"
 crossterm = "0.28"
-dirs = "6"
+dirs = "7"
 jwalk = "0.8"
 ratatui = "0.29"
 rayon = "1.10"
