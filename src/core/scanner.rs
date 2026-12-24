@@ -63,7 +63,7 @@ struct EntryMeta {
 
 #[cfg(unix)]
 impl EntryMeta {
-    fn new(m: &Metadata) -> Self {
+    fn new(m: &Metadata, _path: impl FnOnce() -> PathBuf) -> Self {
         use std::os::unix::fs::MetadataExt;
         Self {
             len: m.len(),
@@ -76,14 +76,36 @@ impl EntryMeta {
 
 #[cfg(not(unix))]
 impl EntryMeta {
-    fn new(m: &Metadata) -> Self {
+    fn new(m: &Metadata, path: impl FnOnce() -> PathBuf) -> Self {
         Self {
             len: m.len(),
             disk: m.len(),
             mtime: m.modified().ok(),
-            link_key: None,
+            link_key: (m.is_file() && m.len() > 0)
+                .then(|| link_key(&path()))
+                .flatten(),
         }
     }
+}
+
+/// Windows directory listings carry no link count, so each file is opened for
+/// its attributes only. That reads no data and downloads no cloud files.
+#[cfg(windows)]
+fn link_key(path: &Path) -> Option<(u64, u64)> {
+    use std::os::windows::fs::OpenOptionsExt;
+    const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+    let file = std::fs::OpenOptions::new()
+        .access_mode(0)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(path)
+        .ok()?;
+    let info = winapi_util::file::information(&file).ok()?;
+    (info.number_of_links() > 1).then(|| (info.volume_serial_number(), info.file_index()))
+}
+
+#[cfg(not(any(unix, windows)))]
+fn link_key(_: &Path) -> Option<(u64, u64)> {
+    None
 }
 
 #[cfg(unix)]
@@ -133,7 +155,7 @@ pub fn build_tree(
                     {
                         child.read_children_path = None;
                     }
-                    child.client_state = Some(EntryMeta::new(&m));
+                    child.client_state = Some(EntryMeta::new(&m, || child.path()));
                 }
             }
         });

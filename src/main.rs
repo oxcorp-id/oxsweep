@@ -139,14 +139,13 @@ fn headless(cli: &Cli, root: &Path, settings: Settings) -> Result<ExitCode> {
     targets.extend(result.caches.iter().map(|c| (c.path.clone(), c.size)));
     let reclaimable: u64 = targets.iter().map(|(_, s)| s).sum();
 
-    let report = (cli.clean && !cli.dry_run).then(|| {
-        let mode = if cli.permanent {
-            DeleteMode::Permanent
-        } else {
-            DeleteMode::Trash
-        };
-        cleaner::clean(&mut result.tree, &targets, mode)
-    });
+    let mode = if cli.permanent {
+        DeleteMode::Permanent
+    } else {
+        DeleteMode::Trash
+    };
+    let report =
+        (cli.clean && !cli.dry_run).then(|| cleaner::clean(&mut result.tree, &targets, mode));
 
     if cli.json {
         let artifacts = result
@@ -226,16 +225,7 @@ fn headless(cli: &Cli, root: &Path, settings: Settings) -> Result<ExitCode> {
         }
         match &report {
             Some(r) => {
-                let verb = if cli.permanent {
-                    "Deleted"
-                } else {
-                    "Moved to Trash"
-                };
-                println!(
-                    "{verb}: {} items, {} freed.",
-                    r.removed.len(),
-                    format_size(r.freed)
-                );
+                println!("{}", r.summary(mode));
                 for (path, err) in &r.failed {
                     eprintln!("failed: {}: {err}", path.display());
                 }

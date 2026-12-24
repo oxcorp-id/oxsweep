@@ -14,9 +14,9 @@ use super::picker::Picker;
 use super::ui;
 use crate::core::cleaner::{self, CleanReport, DeleteMode};
 use crate::core::detector::Ecosystem;
+use crate::core::format_size;
 use crate::core::scanner::{self, Progress, ScanEvent, ScanOptions, ScanResult};
 use crate::core::tree::{NodeId, ROOT};
-use crate::core::{format_count, format_size};
 
 #[derive(Debug, Clone, Copy)]
 pub struct Settings {
@@ -623,15 +623,7 @@ impl App {
             self.cwd = ROOT;
             self.stack.clear();
         }
-        let verb = match mode {
-            DeleteMode::Trash => "Moved to Trash",
-            DeleteMode::Permanent => "Deleted permanently",
-        };
-        let mut msg = format!(
-            "{verb}: {} items, {} freed.",
-            format_count(report.removed.len() as u64),
-            format_size(report.freed)
-        );
+        let mut msg = report.summary(mode);
         if let Some((path, err)) = report.failed.first() {
             msg.push_str(&format!(
                 " {} failed, first: {}: {err}",

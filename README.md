@@ -148,7 +148,8 @@ Exit status is `0` on success and `2` if any deletion failed.
 - Projects modified in the last 24 hours show `[ACTIVE]` and cannot be selected unless you pass `--include-active`.
 - A folder only counts as an artifact when the ecosystem's marker file is next to it. A `target/` without `Cargo.toml` or `pom.xml` is left alone.
 - `/proc`, `/sys`, `/dev` and `/run` are never walked. Symlinks are not followed and hard links are counted once.
-- The filesystem root and your home directory are refused as deletion targets.
+- The filesystem root, your home directory and any folder that contains it are refused as deletion targets.
+- Items in the Trash still use disk space until you empty it.
 
 ## Supported artifacts and caches
 

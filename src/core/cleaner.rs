@@ -7,6 +7,7 @@ use serde::Serialize;
 use thiserror::Error;
 
 use super::tree::DirectoryTree;
+use super::{format_count, format_size};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum DeleteMode {
@@ -34,10 +35,32 @@ pub struct CleanReport {
     pub failed: Vec<(PathBuf, String)>,
 }
 
-/// Deletes one path. Filesystem roots and the home directory are refused.
+impl CleanReport {
+    /// One-line result for the TUI status bar and the CLI.
+    pub fn summary(&self, mode: DeleteMode) -> String {
+        let count = format_count(self.removed.len() as u64);
+        let size = format_size(self.freed);
+        match mode {
+            DeleteMode::Trash => {
+                format!("Moved to Trash: {count} items, {size}. Empty the Trash to free the space.")
+            }
+            DeleteMode::Permanent => format!("Deleted permanently: {count} items, {size} freed."),
+        }
+    }
+}
+
+/// True for the home directory and every folder that contains it.
+fn contains_home(path: &Path, home: &Path) -> bool {
+    // Resolved paths catch other spellings, such as `c:\users` on Windows. A
+    // link is only compared by name, because deleting it keeps its target.
+    let real = |p: &Path| fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+    home.starts_with(path) || (!path.is_symlink() && real(home).starts_with(real(path)))
+}
+
+/// Deletes one path. Filesystem roots, the home directory and the folders that
+/// contain it are refused.
 pub fn delete_path(path: &Path, mode: DeleteMode) -> Result<(), CleanError> {
-    let is_home = dirs::home_dir().is_some_and(|h| h == path);
-    if path.parent().is_none() || path.as_os_str().is_empty() || is_home {
+    if path.parent().is_none() || dirs::home_dir().is_some_and(|h| contains_home(path, &h)) {
         return Err(CleanError::Protected(path.to_path_buf()));
     }
     match mode {
@@ -104,5 +127,40 @@ pub fn detach(tree: &mut DirectoryTree, report: &mut CleanReport) {
             *freed = measured;
         }
         report.freed += *freed;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn home_and_its_parents_are_protected() {
+        let dir = tempfile::tempdir().unwrap();
+        let users = dir.path().join("Users");
+        let home = users.join("me");
+        fs::create_dir_all(home.join("code")).unwrap();
+        fs::create_dir_all(users.join("me2")).unwrap();
+
+        assert!(contains_home(&home, &home));
+        assert!(contains_home(&users, &home));
+        assert!(contains_home(&home.join("code").join(".."), &home));
+        #[cfg(windows)]
+        assert!(contains_home(&dir.path().join("USERS"), &home));
+
+        assert!(!contains_home(&home.join("code"), &home));
+        assert!(!contains_home(&users.join("me2"), &home));
+    }
+
+    #[test]
+    fn summary_only_claims_freed_space_for_permanent_deletes() {
+        let report = CleanReport {
+            removed: vec![(PathBuf::from("a"), 1024)],
+            freed: 1024,
+            failed: Vec::new(),
+        };
+        let trash = report.summary(DeleteMode::Trash);
+        assert!(trash.contains("Empty the Trash") && !trash.contains("freed"));
+        assert!(report.summary(DeleteMode::Permanent).ends_with("freed."));
     }
 }
