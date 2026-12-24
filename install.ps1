@@ -1,5 +1,5 @@
 # oxsweep installer for Windows.
-#   irm https://raw.githubusercontent.com/ncholis/oxsweep/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/oxcorp-id/oxsweep/main/install.ps1 | iex
 # Env: OXSWEEP_VERSION=v0.1.0 to pin a release.
 # Wrapped in a script block so settings do not leak into the caller's session.
 & {
@@ -7,7 +7,7 @@
     $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-    $Repo = 'ncholis/oxsweep'
+    $Repo = 'oxcorp-id/oxsweep'
     $Target = 'x86_64-pc-windows-msvc'
     $Headers = @{ 'User-Agent' = 'oxsweep-installer'; 'Accept' = 'application/vnd.github+json' }
 
