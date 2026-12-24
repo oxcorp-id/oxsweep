@@ -422,7 +422,7 @@ fn draw_confirm(f: &mut Frame, confirm: &Confirm) {
             " Move to Trash ",
             AMBER,
             Span::styled(
-                "Items can be restored from the OS Trash.",
+                "Restorable from the OS Trash. Empty it to free the space.",
                 Style::new().fg(MUTED),
             ),
         ),

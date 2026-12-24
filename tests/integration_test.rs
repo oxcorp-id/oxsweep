@@ -82,6 +82,18 @@ fn tree_sizes_are_exact() {
 }
 
 #[test]
+fn hard_links_are_counted_once() {
+    let dir = tempfile::tempdir().unwrap();
+    write(dir.path(), "store/a", 10_000, HOUR);
+    fs::create_dir(dir.path().join("project")).unwrap();
+    fs::hard_link(dir.path().join("store/a"), dir.path().join("project/a")).unwrap();
+    write(dir.path(), "b", 10_000, HOUR);
+    let res = scan(&dir);
+    assert_eq!(res.progress.files, 3);
+    assert_eq!(res.tree.node(ROOT).apparent, 20_000);
+}
+
+#[test]
 fn detects_artifacts_by_ecosystem() {
     let dir = fixture();
     let res = scan(&dir);
