@@ -5,6 +5,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/oxcorp-id/oxsweep/ci.yml?branch=main&style=flat&label=CI)](https://github.com/oxcorp-id/oxsweep/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/oxsweep?style=flat)](https://crates.io/crates/oxsweep)
 [![Platform: Linux | macOS | Windows](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-1A202C?style=flat)](#installation)
+[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/oxsweep/)
 
 oxsweep scans a directory once, in parallel, and gives you three views of the result: stale build artifacts, global developer and AI caches, and an `ncdu`-style explorer of everything else.
 Projects you touched in the last 24 hours are locked, and deletions go to the OS Trash unless you ask otherwise.
